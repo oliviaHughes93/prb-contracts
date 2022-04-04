@@ -1,34 +1,34 @@
 // SPDX-License-Identifier: Unlicense
 pragma solidity >=0.8.4;
 
-import "./IErc20.sol";
-import "./IErc20Recover.sol";
-import "./SafeErc20.sol";
+import "./IERC20.sol";
+import "./IERC20Recover.sol";
+import "./SafeERC20.sol";
 import "../../access/Ownable.sol";
 
-/// @title Erc20Recover
+/// @title ERC20Recover
 /// @author Paul Razvan Berg
-abstract contract Erc20Recover is
+abstract contract ERC20Recover is
     Ownable, // one dependency
-    IErc20Recover // two dependencies
+    IERC20Recover // two dependencies
 {
-    using SafeErc20 for IErc20;
+    using SafeERC20 for IERC20;
 
     /// PUBLIC STORAGE ///
 
-    /// @inheritdoc IErc20Recover
-    IErc20[] public override nonRecoverableTokens;
+    /// @inheritdoc IERC20Recover
+    IERC20[] public override nonRecoverableTokens;
 
     /// @dev A flag that signals whether the the non-recoverable tokens were set or not.
     bool internal isRecoverInitialized;
 
     /// PUBLIC NON-CONSTANT FUNCTIONS ///
 
-    /// @inheritdoc IErc20Recover
-    function _setNonRecoverableTokens(IErc20[] memory tokens) public override onlyOwner {
+    /// @inheritdoc IERC20Recover
+    function _setNonRecoverableTokens(IERC20[] memory tokens) public override onlyOwner {
         // Checks
         if (isRecoverInitialized) {
-            revert Erc20Recover__Initialized();
+            revert ERC20Recover__Initialized();
         }
 
         // Iterate over the token list, sanity check each and update the mapping.
@@ -44,15 +44,15 @@ abstract contract Erc20Recover is
         emit SetNonRecoverableTokens(owner, tokens);
     }
 
-    /// @inheritdoc IErc20Recover
-    function _recover(IErc20 token, uint256 recoverAmount) public override onlyOwner {
+    /// @inheritdoc IERC20Recover
+    function _recover(IERC20 token, uint256 recoverAmount) public override onlyOwner {
         // Checks
         if (!isRecoverInitialized) {
-            revert Erc20Recover__NotInitialized();
+            revert ERC20Recover__NotInitialized();
         }
 
         if (recoverAmount == 0) {
-            revert Erc20Recover__RecoverZero();
+            revert ERC20Recover__RecoverZero();
         }
 
         bytes32 tokenSymbolHash = keccak256(bytes(token.symbol()));
@@ -70,7 +70,7 @@ abstract contract Erc20Recover is
                 address(token) == address(nonRecoverableTokens[i]) ||
                 tokenSymbolHash == keccak256(bytes(nonRecoverableTokens[i].symbol()))
             ) {
-                revert Erc20Recover__NonRecoverableToken(address(token));
+                revert ERC20Recover__NonRecoverableToken(address(token));
             }
         }
 

@@ -10,7 +10,7 @@ import shouldBehaveLikeDecimalsGetter from "./view/decimals";
 import shouldBehaveLikeNameGetter from "./view/name";
 import shouldBehaveLikeSymbolGetter from "./view/symbol";
 
-export function shouldBehaveLikeErc20(): void {
+export function shouldBehaveLikeERC20(): void {
   describe("View Functions", function () {
     describe("balanceOf", function () {
       shouldBehaveLikeERC20BalanceOf();

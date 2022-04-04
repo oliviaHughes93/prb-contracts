@@ -2,28 +2,28 @@
 // solhint-disable var-name-mixedcase
 pragma solidity >=0.8.4;
 
-import "./Erc20.sol";
-import "./IErc20Permit.sol";
+import "./ERC20.sol";
+import "./IERC20Permit.sol";
 
-/// @title Erc20Permit
+/// @title ERC20Permit
 /// @author Paul Razvan Berg
-contract Erc20Permit is
-    IErc20Permit, // one dependency
-    Erc20 // one dependency
+contract ERC20Permit is
+    IERC20Permit, // one dependency
+    ERC20 // one dependency
 {
     /// PUBLIC STORAGE ///
 
-    /// @inheritdoc IErc20Permit
+    /// @inheritdoc IERC20Permit
     bytes32 public immutable override DOMAIN_SEPARATOR;
 
-    /// @inheritdoc IErc20Permit
+    /// @inheritdoc IERC20Permit
     bytes32 public constant override PERMIT_TYPEHASH =
         keccak256("Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)");
 
-    /// @inheritdoc IErc20Permit
+    /// @inheritdoc IERC20Permit
     mapping(address => uint256) public override nonces;
 
-    /// @inheritdoc IErc20Permit
+    /// @inheritdoc IERC20Permit
     string public constant override version = "1";
 
     /// CONSTRUCTOR ///
@@ -32,7 +32,7 @@ contract Erc20Permit is
         string memory _name,
         string memory _symbol,
         uint8 _decimals
-    ) Erc20(_name, _symbol, _decimals) {
+    ) ERC20(_name, _symbol, _decimals) {
         uint256 chainId;
         // solhint-disable-next-line no-inline-assembly
         assembly {
@@ -51,7 +51,7 @@ contract Erc20Permit is
 
     /// PUBLIC NON-CONSTANT FUNCTIONS ///
 
-    /// @inheritdoc IErc20Permit
+    /// @inheritdoc IERC20Permit
     function permit(
         address owner,
         address spender,
@@ -62,13 +62,13 @@ contract Erc20Permit is
         bytes32 s
     ) public override {
         if (owner == address(0)) {
-            revert Erc20Permit__OwnerZeroAddress();
+            revert ERC20Permit__OwnerZeroAddress();
         }
         if (spender == address(0)) {
-            revert Erc20Permit__SpenderZeroAddress();
+            revert ERC20Permit__SpenderZeroAddress();
         }
         if (deadline < block.timestamp) {
-            revert Erc20Permit__PermitExpired(deadline);
+            revert ERC20Permit__PermitExpired(deadline);
         }
 
         // It's safe to use unchecked here because the nonce cannot realistically overflow, ever.
@@ -80,10 +80,10 @@ contract Erc20Permit is
         address recoveredOwner = ecrecover(digest, v, r, s);
 
         if (recoveredOwner == address(0)) {
-            revert Erc20Permit__RecoveredOwnerZeroAddress();
+            revert ERC20Permit__RecoveredOwnerZeroAddress();
         }
         if (recoveredOwner != owner) {
-            revert Erc20Permit__InvalidSignature(v, r, s);
+            revert ERC20Permit__InvalidSignature(v, r, s);
         }
 
         approveInternal(owner, spender, value);

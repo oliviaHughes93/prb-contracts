@@ -1,8 +1,8 @@
 import { erc20RecoverFixture } from "../../../shared/fixtures";
-import { shouldBehaveLikeErc20Recover } from "./Erc20Recover.behavior";
+import { shouldBehaveLikeERC20Recover } from "./ERC20Recover.behavior";
 
-export function testErc20Recover(): void {
-  describe("Erc20Recover", function () {
+export function testERC20Recover(): void {
+  describe("ERC20Recover", function () {
     beforeEach(async function () {
       const { erc20Recover, mainToken, thirdPartyToken } = await this.loadFixture(erc20RecoverFixture);
       this.contracts.erc20Recover = erc20Recover;
@@ -10,6 +10,6 @@ export function testErc20Recover(): void {
       this.mocks.thirdPartyToken = thirdPartyToken;
     });
 
-    shouldBehaveLikeErc20Recover();
+    shouldBehaveLikeERC20Recover();
   });
 }

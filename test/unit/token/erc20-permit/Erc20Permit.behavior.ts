@@ -3,7 +3,7 @@ import shouldBehaveLikeDomainSeparatorGetter from "./view/domainSeparator";
 import shouldBehaveLikePermitTypehashGetter from "./view/permitTypehash";
 import shouldBehaveLikeVersionGetter from "./view/version";
 
-export function shouldBehaveLikeErc20Permit(): void {
+export function shouldBehaveLikeERC20Permit(): void {
   describe("View", function () {
     describe("DOMAIN_SEPARATOR", function () {
       shouldBehaveLikeDomainSeparatorGetter();

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Unlicense
 pragma solidity >=0.8.4;
 
-/// @title NonStandardErc20
+/// @title NonStandardERC20
 /// @author Paul Razvan Berg
-/// @notice An implementation of Erc20 that does not return a boolean on `transfer` and `transferFrom`.
+/// @notice An implementation of ERC-20 that does not return a boolean on `transfer` and `transferFrom`.
 /// @dev Strictly for test purposes. Do not use in production.
 /// https://medium.com/coinmonks/missing-return-value-bug-at-least-130-tokens-affected-d67bf08521ca
-contract NonStandardErc20 {
+contract NonStandardERC20 {
     uint8 public decimals;
 
     string public name;
@@ -46,12 +46,12 @@ contract NonStandardErc20 {
         return true;
     }
 
-    /// @dev This function does not return a value, in violation of the Erc20 standard.
+    /// @dev This function does not return a value, in violation of the ERC-20 standard.
     function transfer(address recipient, uint256 amount) public {
         transferInternal(msg.sender, recipient, amount);
     }
 
-    /// @dev This function does not return a value, in violation of the Erc20 standard.
+    /// @dev This function does not return a value, in violation of the ERC-20 standard.
     function transferFrom(
         address sender,
         address recipient,

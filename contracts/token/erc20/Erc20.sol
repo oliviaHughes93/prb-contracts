@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: Unlicense
 pragma solidity >=0.8.4;
 
-import "./IErc20.sol";
+import "./IERC20.sol";
 
-/// @title Erc20
+/// @title ERC20
 /// @author Paul Razvan Berg
-contract Erc20 is IErc20 {
+contract ERC20 is IERC20 {
     /// PUBLIC STORAGE ///
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     string public override name;
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     string public override symbol;
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     uint8 public immutable override decimals;
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     uint256 public override totalSupply;
 
     /// INTERNAL STORAGE ///
@@ -31,9 +31,9 @@ contract Erc20 is IErc20 {
     /// CONSTRUCTOR ///
 
     /// @notice All three of these arguments are immutable: they can only be set once during construction.
-    /// @param name_ Erc20 name of this token.
-    /// @param symbol_ Erc20 symbol of this token.
-    /// @param decimals_ Erc20 decimal precision of this token.
+    /// @param name_ ERC-20 name of this token.
+    /// @param symbol_ ERC-20 symbol of this token.
+    /// @param decimals_ ERC-20 decimal precision of this token.
     constructor(
         string memory name_,
         string memory symbol_,
@@ -46,7 +46,7 @@ contract Erc20 is IErc20 {
 
     /// PUBLIC CONSTANT FUNCTIONS ///
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     function allowance(address owner, address spender) public view override returns (uint256) {
         return allowances[owner][spender];
     }
@@ -57,33 +57,33 @@ contract Erc20 is IErc20 {
 
     /// PUBLIC NON-CONSTANT FUNCTIONS ///
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     function approve(address spender, uint256 amount) public virtual override returns (bool) {
         approveInternal(msg.sender, spender, amount);
         return true;
     }
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     function decreaseAllowance(address spender, uint256 subtractedAmount) public virtual override returns (bool) {
         uint256 newAllowance = allowances[msg.sender][spender] - subtractedAmount;
         approveInternal(msg.sender, spender, newAllowance);
         return true;
     }
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     function increaseAllowance(address spender, uint256 addedAmount) public virtual override returns (bool) {
         uint256 newAllowance = allowances[msg.sender][spender] + addedAmount;
         approveInternal(msg.sender, spender, newAllowance);
         return true;
     }
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     function transfer(address recipient, uint256 amount) public virtual override returns (bool) {
         transferInternal(msg.sender, recipient, amount);
         return true;
     }
 
-    /// @inheritdoc IErc20
+    /// @inheritdoc IERC20
     function transferFrom(
         address sender,
         address recipient,
@@ -93,7 +93,7 @@ contract Erc20 is IErc20 {
 
         uint256 currentAllowance = allowances[sender][msg.sender];
         if (currentAllowance < amount) {
-            revert Erc20__InsufficientAllowance(currentAllowance, amount);
+            revert ERC20__InsufficientAllowance(currentAllowance, amount);
         }
         unchecked {
             approveInternal(sender, msg.sender, currentAllowance - amount);
@@ -118,10 +118,10 @@ contract Erc20 is IErc20 {
         uint256 amount
     ) internal virtual {
         if (owner == address(0)) {
-            revert Erc20__ApproveOwnerZeroAddress();
+            revert ERC20__ApproveOwnerZeroAddress();
         }
         if (spender == address(0)) {
-            revert Erc20__ApproveSpenderZeroAddress();
+            revert ERC20__ApproveSpenderZeroAddress();
         }
 
         allowances[owner][spender] = amount;
@@ -137,7 +137,7 @@ contract Erc20 is IErc20 {
     /// - `holder` must have at least `amount` tokens.
     function burnInternal(address holder, uint256 burnAmount) internal {
         if (holder == address(0)) {
-            revert Erc20__BurnZeroAddress();
+            revert ERC20__BurnZeroAddress();
         }
 
         // Burn the tokens.
@@ -159,7 +159,7 @@ contract Erc20 is IErc20 {
     /// - The beneficiary's balance and the total supply cannot overflow.
     function mintInternal(address beneficiary, uint256 mintAmount) internal {
         if (beneficiary == address(0)) {
-            revert Erc20__MintZeroAddress();
+            revert ERC20__MintZeroAddress();
         }
 
         /// Mint the new tokens.
@@ -186,15 +186,15 @@ contract Erc20 is IErc20 {
         uint256 amount
     ) internal virtual {
         if (sender == address(0)) {
-            revert Erc20__TransferSenderZeroAddress();
+            revert ERC20__TransferSenderZeroAddress();
         }
         if (recipient == address(0)) {
-            revert Erc20__TransferRecipientZeroAddress();
+            revert ERC20__TransferRecipientZeroAddress();
         }
 
         uint256 senderBalance = balances[sender];
         if (senderBalance < amount) {
-            revert Erc20__InsufficientBalance(senderBalance, amount);
+            revert ERC20__InsufficientBalance(senderBalance, amount);
         }
         unchecked {
             balances[sender] = senderBalance - amount;

@@ -1,33 +1,33 @@
 // SPDX-License-Identifier: Unlicense
 pragma solidity >=0.8.4;
 
-import "./IErc20.sol";
+import "./IERC20.sol";
 import "../../utils/Address.sol";
 
 /// @notice Emitted when the call is made to a non-contract.
-error SafeErc20__CallToNonContract(address target);
+error SafeERC20__CallToNonContract(address target);
 
 /// @notice Emitted when there is no return data.
-error SafeErc20__NoReturnData();
+error SafeERC20__NoReturnData();
 
-/// @title SafeErc20.sol
+/// @title SafeERC20.sol
 /// @author Paul Razvan Berg
-/// @notice Wraps around Erc20 operations that throw on failure (when the token contract
+/// @notice Wraps around ERC-20 operations that throw on failure (when the token contract
 /// returns false). Tokens that return no value (and instead revert or throw
 /// on failure) are also supported, non-reverting calls are assumed to be successful.
 ///
-/// To use this library you can add a `using SafeErc20 for IErc20;` statement to your contract,
+/// To use this library you can add a `using SafeERC20 for IERC20;` statement to your contract,
 /// which allows you to call the safe operations as `token.safeTransfer(...)`, etc.
 ///
 /// @dev Forked from OpenZeppelin
 /// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.0/contracts/utils/Address.sol
-library SafeErc20 {
+library SafeERC20 {
     using Address for address;
 
     /// INTERNAL FUNCTIONS ///
 
     function safeTransfer(
-        IErc20 token,
+        IERC20 token,
         address to,
         uint256 amount
     ) internal {
@@ -35,7 +35,7 @@ library SafeErc20 {
     }
 
     function safeTransferFrom(
-        IErc20 token,
+        IERC20 token,
         address from,
         address to,
         uint256 amount
@@ -49,15 +49,15 @@ library SafeErc20 {
     /// on the return value: the return value is optional (but if data is returned, it cannot be false).
     /// @param token The token targeted by the call.
     /// @param data The call data (encoded using abi.encode or one of its variants).
-    function callOptionalReturn(IErc20 token, bytes memory data) private {
+    function callOptionalReturn(IERC20 token, bytes memory data) private {
         // We need to perform a low level call here, to bypass Solidity's return data size checking mechanism, since
         // we're implementing it ourselves. We use {Address.functionCall} to perform this call, which verifies that
         // the target address contains contract code and also asserts for success in the low-level call.
-        bytes memory returndata = functionCall(address(token), data, "SafeErc20LowLevelCall");
+        bytes memory returndata = functionCall(address(token), data, "SafeERC20LowLevelCall");
         if (returndata.length > 0) {
             // Return data is optional.
             if (!abi.decode(returndata, (bool))) {
-                revert SafeErc20__NoReturnData();
+                revert SafeERC20__NoReturnData();
             }
         }
     }
@@ -68,7 +68,7 @@ library SafeErc20 {
         string memory errorMessage
     ) private returns (bytes memory) {
         if (!target.isContract()) {
-            revert SafeErc20__CallToNonContract(target);
+            revert SafeERC20__CallToNonContract(target);
         }
 
         // solhint-disable-next-line avoid-low-level-calls

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Unlicense
 pragma solidity >=0.8.4;
 
-import "./Erc20.sol";
+import "./ERC20.sol";
 
-/// @title GodModeErc20
+/// @title GodModeERC20
 /// @author Paul Razvan Berg
 /// @notice Allows anyone to mint or burn any amount of tokens to any account.
 /// @dev Strictly for test purposes.
-contract GodModeErc20 is Erc20 {
+contract GodModeERC20 is ERC20 {
     /// EVENTS ///
 
     event Burn(address indexed holder, uint256 burnAmount);
@@ -20,7 +20,7 @@ contract GodModeErc20 is Erc20 {
         string memory name_,
         string memory symbol_,
         uint8 decimals_
-    ) Erc20(name_, symbol_, decimals_) {
+    ) ERC20(name_, symbol_, decimals_) {
         // solhint-disable-previous-line no-empty-blocks
     }
 
