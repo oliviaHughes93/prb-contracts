@@ -6,7 +6,6 @@ import "./ERC20.sol";
 /// @title GodModeERC20
 /// @author Paul Razvan Berg
 /// @notice Allows anyone to mint or burn any amount of tokens to any account.
-/// @dev Strictly for test purposes.
 contract GodModeERC20 is ERC20 {
     /// EVENTS ///
 
