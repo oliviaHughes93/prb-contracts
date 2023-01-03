@@ -6,23 +6,28 @@ import { ERC20 } from "@prb/contracts/token/erc20/ERC20.sol";
 import { BaseTest } from "../../BaseTest.t.sol";
 
 /// @title ERC20Test
-/// @author Paul Razvan Berg
 /// @notice Common contract members needed across ERC20 test contracts.
 abstract contract ERC20Test is BaseTest {
-    /// EVENTS ///
+    /*//////////////////////////////////////////////////////////////////////////
+                                       EVENTS
+    //////////////////////////////////////////////////////////////////////////*/
 
     event Approval(address indexed owner, address indexed spender, uint256 amount);
     event Transfer(address indexed from, address indexed to, uint256 amount);
 
-    /// CONSTANTS ///
+    /*//////////////////////////////////////////////////////////////////////////
+                                     CONSTANTS
+    //////////////////////////////////////////////////////////////////////////*/
 
     uint256 internal TRANSFER_AMOUNT = bn(100, 18);
 
-    /// SETUP FUNCTION ///
+    /*//////////////////////////////////////////////////////////////////////////
+                                   SETUP FUNCTION
+    //////////////////////////////////////////////////////////////////////////*/
 
     /// @dev A setup function invoked before each test case.
     function setUp() public virtual override {
-        super.setUp();
+        BaseTest.setUp();
 
         // Burn the $DAI tokens that all users have so that their balance do not interfere with the tests.
         dai.burn(users.alice, ONE_MILLION_DAI);
